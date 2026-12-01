@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Pakistan VIP Scalper X | BTCUSDT</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--line:#26324b;--muted:#9aa8c2;--text:#eef3ff;--green:#24d69a;--red:#ff6177;--gold:#ffc857;--blue:#75a7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#172747 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1100px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2b66d9,#7b49d7);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:clamp(20px,4vw,28px);margin:0}small,.muted{color:var(--muted)}.pill{border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.panel{background:linear-gradient(180deg,rgba(20,29,49,.97),rgba(15,23,40,.97));border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.metric-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.metric{font-size:clamp(21px,3vw,30px);font-weight:800;margin-top:5px;overflow-wrap:anywhere}
+.wide{grid-column:span 2}.full{grid-column:1/-1}.signal{min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.signalword{font-size:clamp(42px,8vw,76px);font-weight:950;line-height:1.1;letter-spacing:.04em}.buy{color:var(--green)}.sell{color:var(--red)}.neutral{color:var(--gold)}
+button{background:#233b66;border:1px solid #395b91;color:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-size:12px;font-weight:600}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scorebar{height:8px;background:#27344e;border-radius:9px;overflow:hidden;margin-top:10px}.scorebar span{display:block;height:100%;background:linear-gradient(90deg,#4d8dff,#2bd6a0);width:0}
+.notice{border:1px solid #65512b;background:#2b2416;color:#f3d69a;border-radius:12px;padding:12px;font-size:13px}
+.status{display:flex;gap:8px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.live{background:var(--green);box-shadow:0 0 10px #24d69a77}
+footer{margin:18px 2px;color:var(--muted);font-size:12px}
+@media(max-width:760px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:span 2}.full{grid-column:1/-1}.panel{padding:13px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.wide,.full{grid-column:1}.signal{min-height:160px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><div class="logo">PX</div><div><h1>Pakistan VIP Scalper X</h1><small>BTCUSDT Perpetual · SMC Signal Dashboard</small></div></div>
+ <div class="status"><span class="dot" id="connectionDot"></span><span id="connectionText" class="muted">Connecting to Binance public data…</span></div>
+</header>
+<div class="notice">SIGNAL-ONLY TOOL · No order execution, no API keys. Signals are rule-based and are not guaranteed to be profitable or 90% accurate. Futures can cause rapid loss or liquidation.</div>
+<div class="grid" style="margin-top:12px">
+ <section class="panel signal wide">
+  <div class="metric-label">Latest confirmed setup</div>
+  <div id="signalWord" class="signalword neutral">SCANNING</div>
+  <div id="signalDetail" class="muted">Loading closed candles and checking structure…</div>
+  <div class="scorebar" style="width:min(320px,90%)"><span id="scoreBar"></span></div>
+  <div id="scoreText" class="muted" style="margin-top:7px">Signal score: —</div>
+ </section>
+ <section class="panel">
+  <div class="metric-label">BTCUSDT Mark Price</div><div id="price" class="metric">—</div><small id="priceTime">Waiting for price stream</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Market Bias</div><div id="bias" class="metric">—</div><small>5m + 15m EMA filter</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Entry Reference</div><div id="entry" class="metric">—</div><small>Closed-candle setup</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Stop Loss</div><div id="sl" class="metric">—</div><small>Structure + ATR buffer</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Take Profit 1</div><div id="tp1" class="metric">—</div><small>1R partial target</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Take Profit 2</div><div id="tp2" class="metric">—</div><small>2R reference</small>
+ </section>
+ <section class="panel">
+  <div class="metric-label">Take Profit 3</div><div id="tp3" class="metric">—</div><small>3R reference</small>
+ </section>
+ <section class="panel wide">
+  <div class="metric-label">SMC Confirmation Checklist</div>
+  <table><tbody id="checks"><tr><td>Loading strategy conditions…</td><td>—</td></tr></tbody></table>
+ </section>
+ <section class="panel wide">
+  <div class="metric-label">Bot Controls</div>
+  <div class="controls" style="margin-top:12px"><button id="refreshBtn">Refresh market data</button><span class="muted" id="lastUpdate">No data yet</span></div>
+  <p class="muted" style="font-size:13px">Signal calculation uses only completed candles. Current mark price is displayed separately and does not change a confirmed setup.</p>
+ </section>
+ <section class="panel full">
+  <div class="metric-label">Latest signal log</div>
+  <table><thead><tr><th>Time (your browser)</th><th>Direction</th><th>Score</th><th>Entry</th><th>SL</th><th>TP3</th></tr></thead><tbody id="log"><tr><td colspan="6" class="muted">No confirmed signal yet.</td></tr></tbody></table>
+ </section>
+</div>
+<footer>Educational software. Public Binance market data only. Validate with historical testing and paper trading before risking funds. This page does not connect to your Binance account.</footer>
+</main>
+<script>
+"use strict";
+const CFG = Object.freeze({
+  symbol:"BTCUSDT", rest:"https://fapi.binance.com/fapi/v1/klines",
+  ws:"wss://fstream.binance.com/market/stream",
+  intervals:["1m","5m","15m"], limit:300,
+  minScore:80, riskReward:3, atrPeriod:14, emaFast:20, emaSlow:50,
+  pivotLeft:3, pivotRight:3, maxSpreadPct:0.08
+});
+const state={candles:{},markPrice:null,ws:null,wsReady:false,logs:[],lastSignalKey:null,lastSignal:null,fetching:false};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number.isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const now=()=>new Date().toLocaleTimeString();
+function parseKline(row){return {t:+row[0],o:+row[1],h:+row[2],l:+row[3],c:+row[4],v:+row[5],ct:+row[6],qv:+row[7],trades:+row[8],tbv:+row[9],tbq:+row[10]};}
+function validCandle(c){return c&&[c.t,c.o,c.h,c.l,c.c,c.v,c.ct].every(Number.isFinite)&&c.h>=c.l&&c.h>=Math.max(c.o,c.c)&&c.l<=Math.min(c.o,c.c)&&c.o>0&&c.c>0&&c.v>=0;}
+async function loadInterval(interval){
+ const url=`${CFG.rest}?symbol=${CFG.symbol}&interval=${interval}&limit=${CFG.limit}`;
+ const res=await fetch(url,{cache:"no-store"});
+ if(!res.ok)throw new Error(`Binance ${interval} data error: HTTP ${res.status}`);
+ const raw=await res.json();if(!Array.isArray(raw))throw new Error("Unexpected candle response");
+ const cutoff=Date.now();
+ const candles=raw.map(parseKline).filter(c=>validCandle(c)&&c.ct<cutoff-250);
+ if(candles.length<80)throw new Error(`Insufficient closed ${interval} candles`);
+ state.candles[interval]=candles;
+}
+function ema(values,period){
+ if(values.length<period)return NaN;
+ const k=2/(period+1);let e=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ for(let i=period;i<values.length;i++)e=values[i]*k+e*(1-k);
+ return e;
+}
+function sma(values,period){if(values.length<period)return NaN;return values.slice(-period).reduce((a,b)=>a+b,0)/period;}
+function atr(candles,period=14){
+ if(candles.length<period+1)return NaN;
+ const trs=[];
+ for(let i=1;i<candles.length;i++){const c=candles[i],p=candles[i-1];trs.push(Math.max(c.h-c.l,Math.abs(c.h-p.c),Math.abs(c.l-p.c)));}
+ return sma(trs,period);
+}
+function findPivots(cs,left=3,right=3){
+ const highs=[],lows=[];
+ for(let i=left;i<cs.length-right;i++){
+  let hi=true,lo=true;
+  for(let j=i-left;j<=i+right;j++){if(j===i)continue;if(cs[j].h>=cs[i].h)hi=false;if(cs[j].l<=cs[i].l)lo=false;}
+  if(hi)highs.push({i,p:cs[i].h});if(lo)lows.push({i,p:cs[i].l});
+ }
+ return {highs,lows};
+}
+function recentPivot(pivots,fromIndex){return [...pivots].reverse().find(p=>p.i<fromIndex)||null;}
+function evaluate(){
+ const m1=state.candles["1m"],m5=state.candles["5m"],m15=state.candles["15m"];
+ if(!m1||!m5||!m15)return null;
+ const close5=m5.map(c=>c.c),close15=m15.map(c=>c.c);
+ const e5f=ema(close5,CFG.emaFast),e5s=ema(close5,CFG.emaSlow),e15f=ema(close15,CFG.emaFast),e15s=ema(close15,CFG.emaSlow);
+ const bias=(e5f>e5s&&e15f>e15s)?"BULLISH":(e5f<e5s&&e15f<e15s)?"BEARISH":"MIXED";
+ const cs=m1, last=cs[cs.length-1], prev=cs[cs.length-2], a=atr(cs,CFG.atrPeriod);
+ if(!Number.isFinite(a)||a<=0)return null;
+ const piv=findPivots(cs.slice(0,-1),CFG.pivotLeft,CFG.pivotRight);
+ const swingH=recentPivot(piv.highs,cs.length-1),swingL=recentPivot(piv.lows,cs.length-1);
+ const window=cs.slice(-25,-1),recentLow=Math.min(...window.map(c=>c.l)),recentHigh=Math.max(...window.map(c=>c.h));
+ const sweepLow=!!swingL&&last.l<swingL.p&&last.c>swingL.p;
+ const sweepHigh=!!swingH&&last.h>swingH.p&&last.c<swingH.p;
+ const body=Math.abs(last.c-last.o),bullDisplacement=last.c>last.o&&body>=1.2*a,bearDisplacement=last.c<last.o&&body>=1.2*a;
+ const priorPivotHigh=recentPivot(piv.highs,cs.length-4),priorPivotLow=recentPivot(piv.lows,cs.length-4);
+ const bullMss=!!priorPivotHigh&&last.c>priorPivotHigh.p&&prev.c<=priorPivotHigh.p;
+ const bearMss=!!priorPivotLow&&last.c<priorPivotLow.p&&prev.c>=priorPivotLow.p;
+ const bullFvg=cs.length>=3&&last.l>cs[cs.length-3].h;
+ const bearFvg=cs.length>=3&&last.h<cs[cs.length-3].l;
+ const vols=cs.slice(-21,-1).map(c=>c.v),volAvg=sma(vols,20),volumeOk=Number.isFinite(volAvg)&&last.v>=volAvg*1.1;
+ const takerBuyRatio=last.v>0?last.tbv/last.v:0.5;
+ const bullFlow=takerBuyRatio>=0.55,bearFlow=takerBuyRatio<=0.45;
+ const bullTrend=bias==="BULLISH",bearTrend=bias==="BEARISH";
+ const bullScore=(bullTrend?15:0)+(sweepLow?20:0)+(bullDisplacement?15:0)+(bullMss?15:0)+(bullFvg?15:0)+(volumeOk?10:0)+(bullFlow?10:0);
+ const bearScore=(bearTrend?15:0)+(sweepHigh?20:0)+(bearDisplacement?15:0)+(bearMss?15:0)+(bearFvg?15:0)+(volumeOk?10:0)+(bearFlow?10:0);
+ const bullValid=bullTrend&&sweepLow&&bullDisplacement&&bullMss&&bullFvg&&volumeOk&&bullScore>=CFG.minScore;
+ const bearValid=bearTrend&&sweepHigh&&bearDisplacement&&bearMss&&bearFvg&&volumeOk&&bearScore>=CFG.minScore;
+ let direction="NONE",score=Math.max(bullScore,bearScore),entry=last.c,sl=NaN,tp1=NaN,tp2=NaN,tp3=NaN;
+ if(bullValid&&!bearValid){direction="BUY";sl=Math.min(last.l,swingL.p)-0.15*a;}
+ if(bearValid&&!bullValid){direction="SELL";sl=Math.max(last.h,swingH.p)+0.15*a;}
+ if(direction!=="NONE"){
+  const risk=Math.abs(entry-sl);
+  if(!Number.isFinite(risk)||risk<=0||risk>2.5*a){direction="NONE";}
+  else if(direction==="BUY"){tp1=entry+risk;tp2=entry+2*risk;tp3=entry+3*risk;}
+  else{tp1=entry-risk;tp2=entry-2*risk;tp3=entry-3*risk;}
+ }
+ return {direction,score,bias,entry,sl,tp1,tp2,tp3,atr:a,last,
+ checks:{HigherTF:bullTrend||bearTrend, "Liquidity sweep":sweepLow||sweepHigh,
+ "Displacement":bullDisplacement||bearDisplacement,"MSS / BOS":bullMss||bearMss,
+ "FVG":bullFvg||bearFvg,"Volume":volumeOk,"Taker-flow proxy":bullFlow||bearFlow}};
+}
+function render(result){
+ if(!result)return;
+ $("bias").textContent=result.bias;
+ $("bias").className="metric "+(result.bias==="BULLISH"?"buy":result.bias==="BEARISH"?"sell":"neutral");
+ const w=$("signalWord");w.textContent=result.direction==="NONE"?"NO SIGNAL":result.direction;
+ w.className="signalword "+(result.direction==="BUY"?"buy":result.direction==="SELL"?"sell":"neutral");
+ $("signalDetail").textContent=result.direction==="NONE"?"No complete confirmed setup on the latest closed 1m candle.":"All required strategy filters passed on a closed 1m candle.";
+ $("scoreText").textContent=`Signal score: ${result.score}/100 · Required: ${CFG.minScore}/100`;
+ $("scoreBar").style.width=`${Math.min(100,result.score)}%`;
+ $("entry").textContent=result.direction==="NONE"?"—":fmt(result.entry,2);
+ $("sl").textContent=result.direction==="NONE"?"—":fmt(result.sl,2);
+ $("tp1").textContent=result.direction==="NONE"?"—":fmt(result.tp1,2);
+ $("tp2").textContent=result.direction==="NONE"?"—":fmt(result.tp2,2);
+ $("tp3").textContent=result.direction==="NONE"?"—":fmt(result.tp3,2);
+ $("checks").innerHTML=Object.entries(result.checks).map(([k,v])=>`<tr><td>${escapeHtml(k)}</td><td style="color:${v?"var(--green)":"var(--muted)"}">${v?"PASS":"—"}</td></tr>`).join("");
+ if(result.direction!=="NONE"){
+  const key=`${result.direction}-${result.last.t}`;
+  if(key!==state.lastSignalKey){state.lastSignalKey=key;state.lastSignal=result;state.logs.unshift({time:new Date(result.last.t).toLocaleString(),...result});state.logs=state.logs.slice(0,20);renderLog();}
+ }
+}
+function renderLog(){
+ $("log").innerHTML=state.logs.length?state.logs.map(x=>`<tr><td>${escapeHtml(x.time)}</td><td class="${x.direction==="BUY"?"buy":"sell"}">${x.direction}</td><td>${x.score}</td><td>${fmt(x.entry,2)}</td><td>${fmt(x.sl,2)}</td><td>${fmt(x.tp3,2)}</td></tr>`).join(""):'<tr><td colspan="6" class="muted">No confirmed signal yet.</td></tr>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function refresh(){
+ if(state.fetching)return;state.fetching=true;$("refreshBtn").disabled=true;
+ try{
+  await Promise.all(CFG.intervals.map(loadInterval));
+  render(evaluate());$("lastUpdate").textContent=`Candles updated ${now()}`;
+  $("connectionText").textContent=state.wsReady?"Live market stream connected":"Candles connected · mark price stream connecting";
+  $("connectionDot").className="dot "+(state.wsReady?"live":"");
+ }catch(err){$("connectionText").textContent=err.message;$("connectionDot").className="dot";}
+ finally{state.fetching=false;$("refreshBtn").disabled=false;}
+}
+function connectPrice(){
+ try{
+  const stream="btcusdt@markPrice@1s";
+  const ws=new WebSocket(`${CFG.ws}?streams=${stream}`);state.ws=ws;
+  ws.onopen=()=>{state.wsReady=true;$("connectionDot").className="dot live";$("connectionText").textContent="Live mark price connected";};
+  ws.onmessage=e=>{try{const packet=JSON.parse(e.data),d=packet.data||packet;if(d.e==="markPriceUpdate"&&Number.isFinite(+d.p)){state.markPrice=+d.p;$("price").textContent=fmt(state.markPrice,2);$("priceTime").textContent=`Mark price · ${now()}`;}}catch(_){}};
+  ws.onerror=()=>{$("connectionText").textContent="WebSocket issue; REST candles remain active";};
+  ws.onclose=()=>{state.wsReady=false;$("connectionDot").className="dot";$("connectionText").textContent="Price stream disconnected; retrying…";setTimeout(connectPrice,5000);};
+ }catch(err){$("connectionText").textContent="Price stream unavailable; retrying";setTimeout(connectPrice,5000);}
+}
+$("refreshBtn").addEventListener("click",refresh);
+window.addEventListener("online",refresh);
+window.addEventListener("beforeunload",()=>{if(state.ws)state.ws.close();});
+refresh();connectPrice();setInterval(refresh,30000);
+</script>
+</body>
+</html>
